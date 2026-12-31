@@ -1,4 +1,6 @@
 import { ask, DEFAULT_MODEL, GeminiError } from "./gemini.js";
+import { askDemo, demoCapacity } from "./demo.js";
+import { DEMO_URL } from "./config.js";
 import { createStore } from "./store.js";
 import { WEEKS, PARTS } from "./data.js";
 import { initPrompt } from "./labs/prompt.js";
@@ -41,30 +43,51 @@ function setKeyStatus(text, kind) {
 }
 
 function refreshKeyChip() {
-  const on = !!store.getKey();
-  $("keyDot").classList.toggle("on", on);
-  $("keyLabel").textContent = on ? "Gemini key connected" : "Connect Gemini key";
+  const own = !!store.getKey();
+  $("keyDot").classList.toggle("on", own || !!DEMO_URL);
+  $("keyLabel").textContent = own ? "Using your key" : DEMO_URL ? "Free demo" : "Connect Gemini key";
+  updateDemoBar();
 }
 
-// Runs one Gemini call and turns errors into a message; returns null on failure.
+let capacity = null;
+function updateDemoBar() {
+  const bar = $("demoBar");
+  bar.hidden = !DEMO_URL || !!store.getKey();
+  if (bar.hidden) return;
+  const left = capacity ? Math.max(0, capacity.limit - capacity.used) : null;
+  bar.classList.toggle("full", left === 0);
+  $("demoText").textContent = left === 0
+    ? "Today's free demo capacity is used up. Try again tomorrow, or use your own free key."
+    : "Free demo: shared capacity" + (left != null ? `, about ${left} runs left today` : "") +
+      ". Google's free tier may review prompts, so use made-up text only.";
+}
+async function loadCapacity() { if (DEMO_URL) { capacity = await demoCapacity(); updateDemoBar(); } }
+
+// Runs one Gemini call and turns errors into a message. Visitors without their own key use the free demo.
 async function run(options, statusEl) {
-  const key = store.getKey();
-  if (!key) { toast("Connect your Gemini key first."); openKeyDialog(); return null; }
+  const own = store.getKey();
   try {
-    return await ask({ key, model: store.getModel(DEFAULT_MODEL), ...options });
+    if (own) return await ask({ key: own, model: store.getModel(DEFAULT_MODEL), input: options.input, system: options.system });
+    if (!DEMO_URL) { toast("Connect your Gemini key first."); openKeyDialog(); return null; }
+    const result = await askDemo(options);
+    if (result.remaining != null && capacity) { capacity.used = capacity.limit - result.remaining; updateDemoBar(); }
+    return result;
   } catch (error) {
     const message = error instanceof GeminiError ? error.message : "Something went wrong. Try again.";
+    if (error.kind === "daily-limit") { capacity = capacity ? { ...capacity, used: capacity.limit } : { used: 1, limit: 1 }; updateDemoBar(); }
     if (statusEl) statusEl.textContent = message;
     return { error: message };
   }
 }
+const runFor = (lab) => (options, statusEl) => run({ ...options, lab }, statusEl);
 
-const ctx = { store, run, toast, download, openKeyDialog, $ };
+const ctx = { store, toast, download, openKeyDialog, $ };
 
 // ---------- key dialog ----------
 $("keyBtn").addEventListener("click", openKeyDialog);
+$("demoOwnKey").addEventListener("click", openKeyDialog);
 $("keyClose").addEventListener("click", () => keyDialog.close());
-$("keyRemove").addEventListener("click", () => { store.clearKey(); refreshKeyChip(); setKeyStatus("Key removed from this browser.", "ok"); });
+$("keyRemove").addEventListener("click", () => { store.clearKey(); refreshKeyChip(); setKeyStatus(DEMO_URL ? "Key removed. You are back on the free demo." : "Key removed from this browser.", "ok"); });
 $("keySave").addEventListener("click", async () => {
   const value = $("keyInput").value.trim();
   const model = $("modelInput").value.trim() || DEFAULT_MODEL;
@@ -171,7 +194,8 @@ for (const part of PARTS) {
 
 // ---------- labs ----------
 refreshKeyChip();
-initPrompt(ctx);
-initRules(ctx);
-initMemory(ctx);
-initCheck(ctx);
+loadCapacity();
+initPrompt({ ...ctx, run: runFor("prompt") });
+initRules({ ...ctx, run: runFor("rules") });
+initMemory({ ...ctx, run: runFor("memory") });
+initCheck({ ...ctx, run: runFor("check") });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ai-for-it-proxy.araiaiml.workers.dev https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <title>AI for IT Lab | Learn AI by doing, in Telugu and English</title>
@@ -28,11 +28,12 @@
       <a href="#labs">Labs</a>
       <a href="#plan">4-week plan</a>
       <a href="#series">Videos</a>
+      <a href="#own-key">Your own key</a>
       <a href="#safety">Safety</a>
     </nav>
     <div class="actions">
       <button class="chip" id="keyBtn" type="button" aria-haspopup="dialog">
-        <span class="dot" id="keyDot"></span><span id="keyLabel">Connect Gemini key</span>
+        <span class="dot" id="keyDot"></span><span id="keyLabel">Free demo</span>
       </button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A6 6 0 0 1 12.4 3.1 9 9 0 0 0 12 3z" fill="currentColor"/></svg>
@@ -47,14 +48,14 @@
     <div class="hero-copy">
       <p class="eyebrow">Free, hands-on, for everyone who works in IT</p>
       <h1>Learn AI by <span class="grad">doing it</span>, not by watching it.</h1>
-      <p class="lead">Four labs that run real AI on your own free Gemini key. Write better prompts, test an instruction file, see why AI forgets, and check an answer before you trust it.</p>
+      <p class="lead">Four labs that run real AI for you, free. Write better prompts, test an instruction file, see why AI forgets, and check an answer before you trust it.</p>
       <p class="lead te" lang="te">IT లో ఉన్నవాళ్ళకి AI, నిజంగా try చేసి నేర్చుకోండి. చదవడం కాదు, చేయడం.</p>
       <div class="cta">
         <a class="btn primary" href="#labs">Open the labs</a>
         <a class="btn ghost" href="#plan">Start the 4-week plan</a>
       </div>
       <ul class="trust" aria-label="Why you can trust this site">
-        <li>Your key never leaves your browser</li>
+        <li>Free to try, nothing to install</li>
         <li>Made-up data only</li>
         <li>No sign-up, no tracking</li>
       </ul>
@@ -79,7 +80,12 @@
     <div class="head">
       <p class="eyebrow">The labs</p>
       <h2>Try it, change one thing, compare</h2>
-      <p class="sub">Each lab matches a video in the series. Without a key you can still use the checklists and the sample answers. Connect a key to run real Gemini side by side.</p>
+      <p class="sub">Each lab matches a video in the series. Press a button and real Gemini answers, side by side. No sign-up and no key needed.</p>
+    </div>
+
+    <div class="demo-bar" id="demoBar" hidden>
+      <p id="demoText"></p>
+      <button class="mini" id="demoOwnKey" type="button">Use my own key</button>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Labs">
@@ -272,6 +278,26 @@
   </div>
 </section>
 
+<section class="section" id="own-key">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">When you want more</p>
+      <h2>Get your own free key</h2>
+      <p class="sub">The demo is shared, so it has a daily limit. Your own key gives you your own limit. A video walkthrough is coming in the series.</p>
+    </div>
+    <div class="card">
+      <ol class="steps">
+        <li>Open <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with your <b>personal</b> Google account.</li>
+        <li>Choose <b>Create API key</b> and copy it.</li>
+        <li>Click <b>Free demo</b> at the top of this page, paste the key, and press <b>Save and test</b>.</li>
+        <li>Never share the key, put it in a screenshot or a video, or save it in a file in a code repository.</li>
+        <li>If it ever leaks, delete it in AI Studio and create a new one.</li>
+      </ol>
+      <p class="note">Check Google's terms for the free tier: Google may use free-tier prompts to improve its products and people may review them, so use made-up text only.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section alt" id="safety">
   <div class="wrap">
     <div class="head">
@@ -290,15 +316,15 @@
         <p class="note">Use made-up examples. Check your own company's AI policy first; this site cannot tell you what it allows.</p>
       </div>
       <div class="card">
-        <h3>How this site handles your key</h3>
+        <h3>How this site handles your text</h3>
         <ul class="tips good">
-          <li>The key is stored only in this browser, for this tab by default.</li>
-          <li>Requests go straight from your browser to Google. There is no server of ours in between.</li>
+          <li>Free demo: your text goes to a small service we run, which adds our key and passes it to Google. It does not store or log your prompts.</li>
+          <li>Google's free tier may use prompts to improve its products, and people may review them. Use made-up text only.</li>
           <li>Requests are sent with <code>store: false</code>, so Google's API does not keep the interaction for later retrieval.</li>
-          <li>A scanner blocks prompts that look like keys, tokens or private keys before they are sent.</li>
-          <li>Check Google's terms for the free tier before sending anything beyond made-up text.</li>
+          <li>A scanner blocks prompts that look like keys, tokens or private keys, in your browser and again on the service.</li>
+          <li>Your own key (optional) stays in this browser and goes only to Google.</li>
         </ul>
-        <p class="note">Delete your key from AI Studio if you ever think it leaked.</p>
+        <p class="note">Delete your own key from AI Studio if you ever think it leaked.</p>
       </div>
     </div>
   </div>
@@ -322,8 +348,8 @@
 
 <dialog id="keyDialog" aria-labelledby="keyTitle">
   <form method="dialog" class="key-form" id="keyForm">
-    <h3 id="keyTitle">Connect your Gemini key</h3>
-    <p>Create a free key in <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> with your personal account, and paste it here. It is used only to call Google from this browser.</p>
+    <h3 id="keyTitle">Use your own key (optional)</h3>
+    <p>The free demo has a daily limit shared by everyone. For unlimited practice, create your own free key in <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> with your personal account and paste it here. It stays in this browser and is sent only to Google.</p>
     <label class="field"><span>API key</span>
       <input id="keyInput" type="password" autocomplete="off" spellcheck="false" maxlength="100"></label>
     <label class="field"><span>Model</span>
