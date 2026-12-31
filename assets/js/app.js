@@ -266,3 +266,21 @@ initRules({ ...ctx, run: runFor("rules") });
 initMemory({ ...ctx, run: runFor("memory") });
 initCheck({ ...ctx, run: runFor("check") });
 startGate();
+
+let installEvent = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installEvent = e;
+  if (installBtn) installBtn.hidden = false;
+});
+installBtn?.addEventListener("click", async () => {
+  if (!installEvent) return;
+  installEvent.prompt();
+  await installEvent.userChoice;
+  installEvent = null;
+  installBtn.hidden = true;
+});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
