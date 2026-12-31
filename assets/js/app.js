@@ -76,13 +76,13 @@ async function run(options, statusEl) {
     if (own) return await ask({ key: own, model: store.getModel(DEFAULT_MODEL), input: options.input, system: options.system });
     if (!DEMO_URL) { toast("Connect your Gemini key first."); openKeyDialog(); return null; }
     const session = signInEnabled() ? getSession() : null;
-    if (signInEnabled() && !session) { openSignIn(); return null; }
+    if (signInEnabled() && !session) { startGate(); return null; }
     const result = await askDemo({ ...options, token: session?.token });
     if (result.remaining != null && capacity) { capacity.used = capacity.limit - result.remaining; updateDemoBar(); }
     return result;
   } catch (error) {
     const message = error instanceof GeminiError ? error.message : "Something went wrong. Try again.";
-    if (error.kind === "login") { clearSession(); refreshKeyChip(); openSignIn(); }
+    if (error.kind === "login") { clearSession(); refreshKeyChip(); startGate(); }
     if (error.kind === "daily-limit") { capacity = capacity ? { ...capacity, used: capacity.limit } : { used: 1, limit: 1 }; updateDemoBar(); }
     if (statusEl) statusEl.textContent = message;
     return { error: message };
@@ -116,8 +116,24 @@ function openSignIn() {
     }).catch(() => { $("signinStatus").textContent = "Google sign-in could not load. Check your connection or ad blocker, or use your own key."; });
   }
 }
+// The gate is the first thing people see when sign-in is on. "?gate=preview" shows it without Google, for design checks.
+const gatePreview = new URLSearchParams(location.search).get("gate") === "preview";
+function showGate() {
+  document.body.classList.add("gated"); $("gate").hidden = false; $("gateStatus").textContent = "";
+  if (gatePreview) { $("gateButton").textContent = "Google button appears here once sign-in is set up."; return; }
+  showGoogleButton($("gateButton"), async (credential) => {
+    $("gateStatus").textContent = "Signing you in…";
+    try {
+      saveSession(await exchangeCredential(credential));
+      hideGate(); refreshKeyChip(); toast("Signed in. Pick a lab and press run.");
+    } catch (error) { $("gateStatus").textContent = error.message; }
+  }).catch(() => { $("gateStatus").textContent = "Google sign-in could not load. Check your connection or ad blocker and reload."; });
+}
+function hideGate() { document.body.classList.remove("gated"); $("gate").hidden = true; }
+function startGate() { if (gatePreview || (signInEnabled() && !getSession())) showGate(); else hideGate(); document.body.classList.add("ready"); }
+
 $("signinClose").addEventListener("click", () => signinDialog.close());
-$("signOut").addEventListener("click", () => { clearSession(); refreshKeyChip(); signinDialog.close(); toast("Signed out"); });
+$("signOut").addEventListener("click", () => { clearSession(); refreshKeyChip(); signinDialog.close(); startGate(); });
 $("signinOwnKey").addEventListener("click", () => { signinDialog.close(); openKeyDialog(); });
 $("keyClose").addEventListener("click", () => keyDialog.close());
 $("keyRemove").addEventListener("click", () => { store.clearKey(); refreshKeyChip(); setKeyStatus(DEMO_URL ? "Key removed. You are back on the free demo." : "Key removed from this browser.", "ok"); });
@@ -249,3 +265,4 @@ initPrompt({ ...ctx, run: runFor("prompt") });
 initRules({ ...ctx, run: runFor("rules") });
 initMemory({ ...ctx, run: runFor("memory") });
 initCheck({ ...ctx, run: runFor("check") });
+startGate();
