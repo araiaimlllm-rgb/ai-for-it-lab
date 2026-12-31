@@ -3,7 +3,7 @@ import { askDemo, demoCapacity } from "./demo.js";
 import { DEMO_URL } from "./config.js";
 import { clearSession, exchangeCredential, getSession, saveSession, showGoogleButton, signInEnabled } from "./auth.js";
 import { createStore } from "./store.js";
-import { LAB_PARTS, PARTS, PLAYLISTS_URL, WEEKS } from "./data.js";
+import { LABS, LAB_PARTS, PARTS, PLAYLISTS_URL, WEEKS } from "./data.js";
 import { initPrompt } from "./labs/prompt.js";
 import { initRules } from "./labs/rules.js";
 import { initMemory } from "./labs/memory.js";
@@ -46,9 +46,16 @@ function setKeyStatus(text, kind) {
 function refreshKeyChip() {
   const own = !!store.getKey();
   const session = signInEnabled() ? getSession() : null;
-  $("keyLabel").textContent = own ? "Using your key" : session ? "Hi, " + (session.name || "there") : signInEnabled() ? "Sign in" : DEMO_URL ? "Free demo" : "Connect Gemini key";
-  $("keyDot").classList.toggle("on", own || !!session || (!signInEnabled() && !!DEMO_URL));
+  const name = session?.name || "";
+  const label = own ? "Your own key" : session ? name || "Signed in" : signInEnabled() ? "Sign in" : DEMO_URL ? "Free demo" : "Connect key";
+  const sub = own ? "Unlimited on your key" : session ? "Signed in with Google" : signInEnabled() ? "Tap to sign in" : "Free demo";
+  document.querySelectorAll(".js-account-label").forEach((el) => { el.textContent = label; });
+  document.querySelectorAll(".js-account-sub").forEach((el) => { el.textContent = sub; });
+  document.querySelectorAll(".js-initial").forEach((el) => { el.textContent = (name || (own ? "K" : "?")).trim().charAt(0).toUpperCase() || "?"; });
+  document.querySelectorAll(".js-dot").forEach((el) => el.classList.toggle("on", own || !!session || (!signInEnabled() && !!DEMO_URL)));
+  $("greetTitle").textContent = name ? `Hi, ${name}` : "Welcome";
   updateDemoBar();
+  updateRuns();
 }
 
 let capacity = null;
@@ -67,7 +74,19 @@ function updateDemoBar() {
     : "Free demo: shared capacity" + (left != null ? `, about ${left} runs left today` : "") +
       ". Google's free tier may review prompts, so use made-up text only.";
 }
-async function loadCapacity() { if (DEMO_URL) { capacity = await demoCapacity(); updateDemoBar(); } }
+let userLeft = null;
+function updateRuns() {
+  const card = $("runsCard");
+  if (store.getKey()) { $("runsNum").textContent = "∞"; $("runsText").textContent = "on your own key"; card.className = "runs-card"; return; }
+  const limit = 30;
+  const left = userLeft ?? limit;
+  const shared = capacity ? Math.max(0, capacity.limit - capacity.used) : null;
+  const out = shared === 0 || left === 0;
+  $("runsNum").textContent = out ? "0" : String(left);
+  $("runsText").textContent = shared === 0 ? "demo capacity used up today" : userLeft == null ? "free runs a day, yours alone" : "left today";
+  card.className = "runs-card" + (out ? " out" : left <= 5 ? " low" : "");
+}
+async function loadCapacity() { if (DEMO_URL) { capacity = await demoCapacity(); updateDemoBar(); updateRuns(); } }
 
 // Runs one Gemini call and turns errors into a message. Visitors without their own key use the free demo.
 async function run(options, statusEl) {
@@ -79,6 +98,7 @@ async function run(options, statusEl) {
     if (signInEnabled() && !session) { startGate(); return null; }
     const result = await askDemo({ ...options, token: session?.token });
     if (result.remaining != null && capacity) { capacity.used = capacity.limit - result.remaining; updateDemoBar(); }
+    if (result.userRemaining != null) { userLeft = result.userRemaining; updateRuns(); }
     return result;
   } catch (error) {
     const message = error instanceof GeminiError ? error.message : "Something went wrong. Try again.";
@@ -93,7 +113,8 @@ const runFor = (lab) => (options, statusEl) => run({ ...options, lab }, statusEl
 const ctx = { store, toast, download, openKeyDialog, $ };
 
 // ---------- key dialog ----------
-$("keyBtn").addEventListener("click", () => (signInEnabled() && !store.getKey() ? openSignIn() : openKeyDialog()));
+document.querySelectorAll(".js-account").forEach((el) => el.addEventListener("click", () => (signInEnabled() && !store.getKey() ? openSignIn() : openKeyDialog())));
+$("moreOwnKey").addEventListener("click", openKeyDialog);
 $("demoOwnKey").addEventListener("click", () => (signInEnabled() && !getSession() ? openSignIn() : openKeyDialog()));
 
 // ---------- sign in ----------
@@ -158,36 +179,41 @@ $("keySave").addEventListener("click", async () => {
 });
 
 // ---------- theme ----------
-document.documentElement.dataset.theme = store.getTheme() || "dark";
-$("themeBtn").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next; store.setTheme(next);
-});
-
-// ---------- tabs ----------
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(name, focus) {
-  for (const tab of tabs) {
-    const on = tab.id === "tab-" + name;
-    tab.setAttribute("aria-selected", String(on)); tab.tabIndex = on ? 0 : -1;
-    $(tab.getAttribute("aria-controls")).hidden = !on;
-    if (on && focus) tab.focus();
-  }
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#070b14" : "#f3f6fc");
+  document.querySelectorAll(".theme-ic use").forEach((u) => u.setAttribute("href", theme === "dark" ? "#i-moon" : "#i-sun"));
 }
-tabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => selectTab(tab.id.slice(4)));
-  tab.addEventListener("keydown", (e) => {
-    const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!move) return;
-    e.preventDefault();
-    selectTab(tabs[(i + move + tabs.length) % tabs.length].id.slice(4), true);
+applyTheme(store.getTheme() || "dark");
+document.querySelectorAll(".js-theme").forEach((el) => el.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next); store.setTheme(next);
+}));
+
+// ---------- screens (hash routes: #/home, #/labs, #/labs/prompt, #/plan, #/videos, #/more) ----------
+const views = [...document.querySelectorAll(".view")];
+const labIds = LABS.map((l) => l.id);
+function route() {
+  const [, top = "home", sub] = location.hash.split("/");
+  let name = ["home", "labs", "plan", "videos", "more"].includes(top) ? top : "home";
+  if (name === "labs" && labIds.includes(sub)) name = "lab-" + sub;
+  const view = views.find((v) => v.dataset.view === name);
+  for (const v of views) v.hidden = v !== view;
+  const section = name.startsWith("lab-") ? "labs" : name;
+  document.body.dataset.view = section;
+  document.querySelectorAll("[data-nav]").forEach((el) => {
+    const on = el.dataset.nav === section;
+    el.classList.toggle("on", on);
+    if (on) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
   });
-});
-document.addEventListener("click", (e) => {
-  const link = e.target.closest("[data-tab]");
-  if (!link) return;
-  selectTab(link.dataset.tab);
-});
+  const inLab = name.startsWith("lab-");
+  $("appBack").hidden = !inLab;
+  $("appLogo").hidden = inLab;
+  $("appTitle").textContent = view.dataset.title;
+  document.title = (name === "home" ? "AI for IT Lab" : view.dataset.title + " · AI for IT Lab");
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
 
 // ---------- watch the video for each lab ----------
 for (const [lab, partName] of Object.entries(LAB_PARTS)) {
@@ -208,32 +234,85 @@ for (const [lab, partName] of Object.entries(LAB_PARTS)) {
 
 // ---------- 4-week plan ----------
 const CIRC = 213.6;
+const planKey = (w, i) => `${w.id}-${i}`;
 function renderPlan() {
   const plan = store.getPlan(), total = WEEKS.reduce((n, w) => n + w.items.length, 0);
-  const done = Object.keys(plan).filter((id) => WEEKS.some((w) => w.items.some((_, i) => `${w.id}-${i}` === id))).length;
+  const done = WEEKS.reduce((n, w) => n + w.items.filter((_, i) => plan[planKey(w, i)]).length, 0);
   const pct = Math.round((done / total) * 100);
-  $("planPct").textContent = pct + "%";
-  $("planRing").style.strokeDashoffset = String(CIRC * (1 - done / total));
+  const offset = String(CIRC * (1 - done / total));
+  for (const id of ["planPct", "homePct"]) $(id).textContent = pct + "%";
+  for (const id of ["planRing", "homeRing"]) $(id).style.strokeDashoffset = offset;
+  let current = WEEKS.find((w) => w.items.some((_, i) => !plan[planKey(w, i)]));
+  const card = $("nextCard");
+  if (!current) {
+    $("nextTitle").textContent = "Plan complete. Well done!";
+    $("nextItem").textContent = "Pick a lab and keep practicing.";
+  } else {
+    const i = current.items.findIndex((_, k) => !plan[planKey(current, k)]);
+    $("nextTitle").textContent = done ? `${current.n}: ${current.title}` : "Start with week 1";
+    $("nextItem").textContent = current.items[i];
+  }
+  card.setAttribute("aria-label", `Your 4-week plan, ${pct} percent done`);
+  document.querySelectorAll(".week").forEach((el, n) => {
+    const w = WEEKS[n];
+    const c = w.items.filter((_, i) => plan[planKey(w, i)]).length;
+    el.querySelector(".cnt").textContent = `${c}/${w.items.length}`;
+    el.classList.toggle("now", w === current);
+  });
 }
 const weeks = $("weeks");
 for (const week of WEEKS) {
   const card = document.createElement("div"); card.className = "week";
+  const top = document.createElement("div"); top.className = "week-top";
   const wk = document.createElement("span"); wk.className = "wk"; wk.textContent = week.n;
+  const cnt = document.createElement("span"); cnt.className = "cnt";
+  top.append(wk, cnt);
   const h = document.createElement("h3"); h.textContent = week.title;
-  card.append(wk, h);
+  card.append(top, h);
   week.items.forEach((text, i) => {
-    const id = `${week.id}-${i}`;
+    const id = planKey(week, i);
     const label = document.createElement("label");
     const box = document.createElement("input"); box.type = "checkbox"; box.checked = !!store.getPlan()[id];
     box.addEventListener("change", () => { store.setPlanItem(id, box.checked); renderPlan(); });
     const span = document.createElement("span"); span.textContent = text;
     label.append(box, span); card.append(label);
   });
-  const link = document.createElement("a"); link.href = "#labs"; link.className = "lab-link";
-  link.dataset.tab = week.lab; link.textContent = week.labText + " →";
+  const link = document.createElement("a"); link.href = "#/labs/" + week.lab; link.className = "lab-link";
+  link.textContent = week.labText + " →";
   card.append(link); weeks.append(card);
 }
 renderPlan();
+
+// ---------- labs on Home and the Labs screen ----------
+const svg = (id) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  el.setAttribute("class", "ic"); el.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", "#i-" + id); el.append(use);
+  return el;
+};
+function labIcon(lab) {
+  const span = document.createElement("span"); span.className = "lab-ic"; span.append(svg(lab.id)); return span;
+}
+for (const lab of LABS) {
+  const tile = document.createElement("a");
+  tile.className = "tile"; tile.href = "#/labs/" + lab.id; tile.dataset.color = lab.color;
+  const t = document.createElement("b"); t.textContent = lab.title;
+  const m = document.createElement("small"); m.textContent = `${lab.part} · ${lab.minutes} min`;
+  tile.append(labIcon(lab), t, m);
+  $("homeLabs").append(tile);
+
+  const card = document.createElement("a");
+  card.className = "lab-card"; card.href = "#/labs/" + lab.id; card.dataset.color = lab.color;
+  const body = document.createElement("span"); body.className = "lc";
+  const name = document.createElement("b"); name.textContent = lab.title;
+  const blurb = document.createElement("span"); blurb.textContent = lab.blurb;
+  const meta = document.createElement("small"); meta.textContent = `${lab.part} · about ${lab.minutes} min`;
+  body.append(name, blurb, meta);
+  const chev = svg("chev"); chev.classList.add("chev");
+  card.append(labIcon(lab), body, chev);
+  $("labList").append(card);
+}
 
 // ---------- series ----------
 const parts = $("parts");
@@ -245,13 +324,13 @@ for (const part of PARTS) {
   badge.textContent = part.url ? "Watch now" : "Coming soon";
   card.append(n, h, badge);
   const links = document.createElement("div"); links.className = "links2";
-  const add = (text, href, tab) => {
+  const add = (text, href) => {
     const a = document.createElement("a"); a.textContent = text; a.href = href;
-    if (tab) a.dataset.tab = tab; else a.rel = "noopener noreferrer";
+    if (!href.startsWith("#")) { a.rel = "noopener noreferrer"; if (href.startsWith("http")) a.target = "_blank"; }
     links.append(a);
   };
   if (part.url) add("Watch on YouTube →", part.url);
-  if (part.lab) add("Try the lab →", "#labs", part.lab);
+  if (part.lab) add("Try the lab →", "#/labs/" + part.lab);
   if (part.demo) add("Demo code →", part.demo);
   if (part.mcp) add("MCP server →", "https://github.com/araiaimlllm-rgb/gemini-notes-mcp");
   if (links.children.length) card.append(links);
@@ -259,6 +338,8 @@ for (const part of PARTS) {
 }
 
 // ---------- labs ----------
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || document.referrer.startsWith("android-app://")) document.body.classList.add("standalone");
+route();
 refreshKeyChip();
 loadCapacity();
 initPrompt({ ...ctx, run: runFor("prompt") });

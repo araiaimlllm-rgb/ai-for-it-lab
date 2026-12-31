@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; frame-src https://accounts.google.com/gsi/; connect-src https://ai-for-it-proxy.araiaiml.workers.dev https://generativelanguage.googleapis.com https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
-<title>AI for IT Lab | Learn AI by doing, in Telugu and English</title>
-<meta name="description" content="Free hands-on AI labs for IT people: write better prompts, test instruction files, see why AI forgets, and check AI answers. Your key stays in your browser. By ARAI AIML.">
+<title>AI for IT Lab, free hands-on AI labs for IT people</title>
+<meta name="description" content="Free hands-on AI labs for IT people: write better prompts, test instruction files, see why AI forgets, and check AI answers. Telugu and English.">
 <meta property="og:title" content="AI for IT Lab">
-<meta property="og:description" content="Hands-on AI labs for IT people, in Telugu and English. Free. Your key stays in your browser.">
+<meta property="og:description" content="Hands-on AI labs for IT people, in Telugu and English. Free.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/arai-logo-64.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,118 +17,134 @@
 <meta name="theme-color" content="#070b14">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ARAI Lab">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M8 3v4M16 3v4"/><path d="m8.8 14 2.3 2.3 4.3-4.6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4.5"/><path d="m10.4 9.4 4.2 2.6-4.2 2.6z" fill="currentColor"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+<symbol id="i-prompt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15v10.5H10l-4.2 3.7V16H4.5z"/><path d="M9 10.7h6"/></symbol>
+<symbol id="i-rules" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12.5h5.5M10 16.5h5.5"/></symbol>
+<symbol id="i-memory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.7L12 13 3.5 8.2z"/><path d="m3.5 12.4 8.5 4.8 8.5-4.8"/><path d="m3.5 16.4 8.5 4.8 8.5-4.8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19.5 6v5.8c0 4.6-3.2 7.6-7.5 9.2-4.3-1.6-7.5-4.6-7.5-9.2V6z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20.5c.9-3.7 4-5.6 7.5-5.6s6.6 1.9 7.5 5.6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19.5 6v5.8c0 4.6-3.2 7.6-7.5 9.2-4.3-1.6-7.5-4.6-7.5-9.2V6z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <section class="gate" id="gate" aria-labelledby="gateTitle" hidden>
   <div class="gate-grid">
     <div class="gate-copy">
-      <a class="brand" href="./" aria-label="AI for IT Lab"><img src="assets/img/arai-logo-128.png" width="40" height="40" alt=""><span>AI for IT <b>Lab</b></span></a>
-      <h1 id="gateTitle">Sign in to start <span class="grad">practicing AI</span></h1>
-      <p class="lead">Four hands-on labs that run real Gemini for you, free. Sign in with Google so everyone gets their own daily runs and the shared demo lasts.</p>
+      <div class="brand"><img src="assets/img/arai-logo-128.png" width="44" height="44" alt=""><span>AI for IT <b>Lab</b></span></div>
+      <h1 id="gateTitle">Practice AI. <span class="grad">Don't just watch it.</span></h1>
       <p class="lead te" lang="te">AI ని చదవడం కాదు, చేసి నేర్చుకోండి.</p>
-      <ul class="gate-points">
-        <li><b>Four labs.</b> Prompts, instruction files, memory and checking AI answers.</li>
-        <li><b>Your own daily limit.</b> 30 free runs a day, just for you.</li>
-        <li><b>Light on your data.</b> We keep only your account id and first name. No email stored, no YouTube access, no ads.</li>
-      </ul>
     </div>
     <div class="gate-card">
       <h2>Welcome</h2>
-      <p>Continue with your Google account.</p>
+      <p>Continue with your Google account. It is free.</p>
       <div class="gsi" id="gateButton" aria-live="polite"></div>
       <p class="status" id="gateStatus" role="status"></p>
       <p class="note">By continuing you agree to use made-up text only. Read the <a href="privacy.html">privacy notes</a>. Google's free tier may review prompts.</p>
     </div>
+    <ul class="gate-points">
+      <li><b>Four labs.</b> Prompts, instruction files, memory and checking AI answers.</li>
+      <li><b>Your own daily limit.</b> 30 free runs a day, just for you.</li>
+      <li><b>Light on your data.</b> Only your account id and first name. No email stored, no YouTube access, no ads.</li>
+    </ul>
   </div>
 </section>
 
-
-
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="AI for IT Lab, home">
-      <img src="assets/img/arai-logo-128.png" width="34" height="34" alt="">
-      <span>AI for IT <b>Lab</b></span>
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="#labs">Labs</a>
-      <a href="#plan">4-week plan</a>
-      <a href="#series">Videos</a>
-      <a href="#own-key">Your own key</a>
-      <a href="#safety">Safety</a>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main">
+    <div class="brand"><img src="assets/img/arai-logo-128.png" width="38" height="38" alt=""><span>AI for IT <b>Lab</b></span></div>
+    <nav class="side-nav">
+      <a class="nav-item" href="#/home" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav-item" href="#/labs" data-nav="labs"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg><span>Labs</span></a>
+      <a class="nav-item" href="#/plan" data-nav="plan"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span>Plan</span></a>
+      <a class="nav-item" href="#/videos" data-nav="videos"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Videos</span></a>
+      <a class="nav-item" href="#/more" data-nav="more"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></a>
     </nav>
-    <div class="actions">
-      <button class="chip" id="keyBtn" type="button" aria-haspopup="dialog">
-        <span class="dot" id="keyDot"></span><span id="keyLabel">Free demo</span>
+    <div class="side-foot">
+      <button class="account js-account" type="button" aria-haspopup="dialog">
+        <span class="avatar js-initial">?</span>
+        <span class="acc-text"><b class="js-account-label">Sign in</b><small class="js-account-sub">Free demo</small></span>
+        <span class="dot js-dot"></span>
       </button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A6 6 0 0 1 12.4 3.1 9 9 0 0 0 12 3z" fill="currentColor"/></svg>
+      <button class="icon-btn js-theme" type="button" aria-label="Switch light or dark theme">
+        <svg class="ic theme-ic" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
     </div>
-  </div>
-</header>
+  </aside>
 
-<main id="main">
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Free, hands-on, for everyone who works in IT</p>
-      <h1>Learn AI by <span class="grad">doing it</span>, not by watching it.</h1>
-      <p class="lead">Four labs that run real AI for you, free. Write better prompts, test an instruction file, see why AI forgets, and check an answer before you trust it.</p>
-      <p class="lead te" lang="te">IT లో ఉన్నవాళ్ళకి AI, నిజంగా try చేసి నేర్చుకోండి. చదవడం కాదు, చేయడం.</p>
-      <div class="cta">
-        <a class="btn primary" href="#labs">Open the labs</a>
-        <a class="btn ghost" href="#plan">Start the 4-week plan</a>
-        <a class="btn ghost" href="https://youtu.be/O6kmgXwkul4" target="_blank" rel="noopener noreferrer">Watch Part 0 on YouTube</a>
+  <div class="stage">
+    <header class="appbar">
+      <a class="appbar-back" id="appBack" href="#/labs" aria-label="Back" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>
+      <img class="appbar-logo" id="appLogo" src="assets/img/arai-logo-128.png" width="32" height="32" alt="">
+      <h1 class="appbar-title" id="appTitle">AI for IT Lab</h1>
+      <button class="avatar-btn js-account" type="button" aria-label="Account" aria-haspopup="dialog"><span class="avatar js-initial">?</span></button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="demo-bar" id="demoBar" hidden>
+        <p id="demoText"></p>
+        <button class="mini" id="demoOwnKey" type="button">Use my own key</button>
       </div>
-      <ul class="trust" aria-label="Why you can trust this site">
-        <li>Free to try, nothing to install</li>
-        <li>Made-up data only</li>
-        <li>Sign in once with Google. No tracking</li>
-      </ul>
-    </div>
-    <div class="hero-card" aria-hidden="true">
-      <div class="win">
-        <div class="win-bar"><i></i><i></i><i></i><span>prompt-lab</span></div>
-        <div class="win-body">
-          <p class="tag bad">Vague</p>
-          <p class="bubble">Fix my code</p>
-          <p class="tag good">Context + task + format</p>
-          <p class="bubble good">Python toy shop. apply_discount(50, 20) gives -50, expected 40. Find the bug. 3 lines, show the fix.</p>
-          <p class="answer"><b>Gemini</b> The code divides the percent by 10, not 100. Fixed line: <code>return price - price * percent / 100</code></p>
+
+      <section class="view" id="view-home" data-view="home" data-title="AI for IT Lab">
+        <div class="greet">
+          <p class="eyebrow">AI for IT Lab</p>
+          <h2 class="page-title" id="greetTitle">Welcome</h2>
+          <p class="te" lang="te">AI ని చదవడం కాదు, చేసి నేర్చుకోండి.</p>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="section" id="labs">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">The labs</p>
-      <h2>Try it, change one thing, compare</h2>
-      <p class="sub">Each lab matches a video in the series. Press a button and real Gemini answers, side by side. Sign in once with Google; no key needed.</p>
-    </div>
+        <div class="home-cards">
+          <a class="next-card" id="nextCard" href="#/plan">
+            <div class="ring" aria-hidden="true"><svg viewBox="0 0 80 80" width="76" height="76"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" id="homeRing" cx="40" cy="40" r="34"/></svg><b id="homePct">0%</b></div>
+            <div class="next-text">
+              <small>Your 4-week plan</small>
+              <b id="nextTitle">Start with week 1</b>
+              <span id="nextItem">Pick one AI tool and stay with it for the four weeks</span>
+            </div>
+            <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <div class="runs-card" id="runsCard">
+            <small>Free runs today</small>
+            <b id="runsNum">30</b>
+            <span id="runsText">yours alone, every day</span>
+          </div>
+        </div>
 
-    <div class="demo-bar" id="demoBar" hidden>
-      <p id="demoText"></p>
-      <button class="mini" id="demoOwnKey" type="button">Use my own key</button>
-    </div>
+        <div class="sec-head"><h3>Practice labs</h3><a href="#/labs">See all</a></div>
+        <div class="lab-tiles" id="homeLabs"></div>
 
-    <div class="tabs" role="tablist" aria-label="Labs">
-      <button role="tab" id="tab-prompt" aria-controls="lab-prompt" aria-selected="true">Prompt Lab</button>
-      <button role="tab" id="tab-rules" aria-controls="lab-rules" aria-selected="false" tabindex="-1">Instruction Lab</button>
-      <button role="tab" id="tab-memory" aria-controls="lab-memory" aria-selected="false" tabindex="-1">Memory Lab</button>
-      <button role="tab" id="tab-check" aria-controls="lab-check" aria-selected="false" tabindex="-1">Check Lab</button>
-    </div>
+        <div class="sec-head"><h3>Watch the series</h3><a href="#/videos">All videos</a></div>
+        <a class="video-hero" href="https://youtu.be/O6kmgXwkul4" target="_blank" rel="noopener noreferrer">
+          <span class="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <span class="vh-text"><small>Part 0 · Telugu</small><b>What are AI, Machine Learning and LLMs?</b><span>Start here, then try the labs.</span></span>
+          <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </a>
+      </section>
 
-    <!-- PROMPT LAB -->
-    <div class="panel" role="tabpanel" id="lab-prompt" aria-labelledby="tab-prompt">
+      <section class="view" id="view-labs" data-view="labs" data-title="Labs" hidden>
+        <div class="page-head"><h2 class="page-title dt">Labs</h2><p class="sub">Each lab matches a video. Change one thing, press run, and compare the answers.</p></div>
+        <div class="lab-list" id="labList"></div>
+      </section>
+
+    <section class="view lab-view" id="lab-prompt" data-view="lab-prompt" data-title="Prompt Lab" hidden>
+      <a class="back-link" href="#/labs"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> All labs</a>
       <div class="lab-intro">
         <h3>Prompt Lab <span class="part">Part 2</span></h3>
         <p>Good prompts have three parts: <b>context</b> (what it is), <b>task</b> (what you want) and <b>format</b> (how the answer should look). Pick a role, edit the parts, and compare with a vague prompt.</p>
@@ -176,10 +192,11 @@
         <button class="mini" type="button" data-q="Show a smaller example.">Show a smaller example</button>
         <button class="mini" type="button" data-q="Could anything else cause this? Give me 2 ideas.">Other causes?</button>
       </div>
-    </div>
+      <a class="next-lab" href="#/labs/rules"><span>Next lab</span><b>Instruction Lab</b><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    </section>
 
-    <!-- INSTRUCTION LAB -->
-    <div class="panel" role="tabpanel" id="lab-rules" aria-labelledby="tab-rules" hidden>
+    <section class="view lab-view" id="lab-rules" data-view="lab-rules" data-title="Instruction Lab" hidden>
+      <a class="back-link" href="#/labs"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> All labs</a>
       <div class="lab-intro">
         <h3>Instruction Lab <span class="part">Part 4</span></h3>
         <p>Write your rules once, then see the same question answered with and without them. Download the result as <code>copilot-instructions.md</code> or <code>AGENTS.md</code>.</p>
@@ -221,10 +238,11 @@
         <article class="out"><header><h4>Without the rules</h4><span class="meta" id="rOutBMeta"></span></header><div class="answer-box" id="rOutB"></div></article>
         <article class="out"><header><h4>With the rules</h4><span class="meta" id="rOutAMeta"></span></header><div class="answer-box" id="rOutA"></div></article>
       </div>
-    </div>
+      <a class="next-lab" href="#/labs/memory"><span>Next lab</span><b>Memory Lab</b><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    </section>
 
-    <!-- MEMORY LAB -->
-    <div class="panel" role="tabpanel" id="lab-memory" aria-labelledby="tab-memory" hidden>
+    <section class="view lab-view" id="lab-memory" data-view="lab-memory" data-title="Memory Lab" hidden>
+      <a class="back-link" href="#/labs"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> All labs</a>
       <div class="lab-intro">
         <h3>Memory Lab <span class="part">Part 5</span></h3>
         <p>AI only sees a limited amount of text at once. See what falls out of the window, then keep the important parts in notes you control. Notes stay in this browser.</p>
@@ -259,10 +277,11 @@
           <div class="answer-box" id="nOut" hidden></div>
         </div>
       </div>
-    </div>
+      <a class="next-lab" href="#/labs/check"><span>Next lab</span><b>Check Lab</b><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    </section>
 
-    <!-- CHECK LAB -->
-    <div class="panel" role="tabpanel" id="lab-check" aria-labelledby="tab-check" hidden>
+    <section class="view lab-view" id="lab-check" data-view="lab-check" data-title="Check Lab" hidden>
+      <a class="back-link" href="#/labs"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> All labs</a>
       <div class="lab-intro">
         <h3>Check Lab <span class="part">Part 9</span></h3>
         <p>AI can be wrong and sound sure. Paste an AI answer (made-up or public text), list what to verify, and tick the habits before you trust it.</p>
@@ -285,112 +304,97 @@
         </div>
       </div>
       <div class="answer-box" id="kOut" hidden></div>
-    </div>
-  </div>
-</section>
+      <a class="next-lab" href="#/labs/prompt"><span>Next lab</span><b>Prompt Lab</b><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    </section>
 
-<section class="section alt" id="plan">
-  <div class="wrap">
-    <div class="head row">
-      <div>
-        <p class="eyebrow">Your plan</p>
-        <h2>Four weeks, one skill a week</h2>
-        <p class="sub">Twenty minutes a day. Your progress is saved in this browser only.</p>
-      </div>
-      <div class="ring" aria-label="Plan progress"><svg viewBox="0 0 80 80" width="88" height="88" aria-hidden="true"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" id="planRing" cx="40" cy="40" r="34"/></svg><b id="planPct">0%</b></div>
-    </div>
-    <div class="weeks" id="weeks"></div>
-  </div>
-</section>
+      <section class="view" id="view-plan" data-view="plan" data-title="My plan" hidden>
+        <div class="page-head row">
+          <div><h2 class="page-title">Four weeks, one skill a week</h2><p class="sub">Twenty minutes a day. Progress is saved on this device only.</p></div>
+          <div class="ring big" aria-label="Plan progress"><svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" id="planRing" cx="40" cy="40" r="34"/></svg><b id="planPct">0%</b></div>
+        </div>
+        <div class="weeks" id="weeks"></div>
+      </section>
 
-<section class="section" id="series">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">The series</p>
-      <h2>AI for IT, in Telugu</h2>
-      <p class="sub">Watch first, then try the lab. Parts without a link are not published yet.</p>
-    </div>
-    <div class="grid" id="parts"></div>
-  </div>
-</section>
+      <section class="view" id="view-videos" data-view="videos" data-title="Videos" hidden>
+        <div class="page-head"><h2 class="page-title">AI for IT, in Telugu</h2><p class="sub">Watch first, then try the lab. Parts without a link are not published yet.</p></div>
+        <div class="parts" id="parts"></div>
+      </section>
 
-<section class="section" id="own-key">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">When you want more</p>
-      <h2>Get your own free key</h2>
-      <p class="sub">The demo is shared, so it has a daily limit. Your own key gives you your own limit. A video walkthrough is coming in the series.</p>
-    </div>
-    <div class="card">
-      <ol class="steps">
-        <li>Open <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with your <b>personal</b> Google account.</li>
-        <li>Choose <b>Create API key</b> and copy it.</li>
-        <li>Click <b>Free demo</b> at the top of this page, paste the key, and press <b>Save and test</b>.</li>
-        <li>Never share the key, put it in a screenshot or a video, or save it in a file in a code repository.</li>
-        <li>If it ever leaks, delete it in AI Studio and create a new one.</li>
-      </ol>
-      <p class="note">Check Google's terms for the free tier: Google may use free-tier prompts to improve its products and people may review them, so use made-up text only.</p>
-    </div>
-  </div>
-</section>
+      <section class="view" id="view-more" data-view="more" data-title="More" hidden>
+        <div class="page-head"><h2 class="page-title dt">More</h2></div>
 
-<section class="section alt" id="safety">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Safety and privacy</p>
-      <h2>Practice safely</h2>
-    </div>
-    <div class="grid two">
-      <div class="card">
-        <h3>Never paste</h3>
-        <ul class="tips bad">
-          <li>Code, data, tickets or screens from your job</li>
-          <li>Customer or personal information</li>
-          <li>Passwords, keys and tokens</li>
-          <li>Anything you are not allowed to share</li>
-        </ul>
-        <p class="note">Use made-up examples. Check your own company's AI policy first; this site cannot tell you what it allows.</p>
-      </div>
-      <div class="card">
-        <h3>How this site handles your text</h3>
-        <ul class="tips good">
-          <li>Free demo: your text goes to a small service we run, which adds our key and passes it to Google. It does not store or log your prompts.</li>
-          <li>Google's free tier may use prompts to improve its products, and people may review them. Use made-up text only.</li>
-          <li>Requests are sent with <code>store: false</code>, so Google's API does not keep the interaction for later retrieval.</li>
-          <li>A scanner blocks prompts that look like keys, tokens or private keys, in your browser and again on the service.</li>
-          <li>Your own key (optional) stays in this browser and goes only to Google.</li>
-        </ul>
-        <p class="note">Delete your own key from AI Studio if you ever think it leaked.</p>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+        <div class="more-list">
+          <button class="more-row js-account" type="button"><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span class="mt"><b class="js-account-label">Sign in</b><small class="js-account-sub">Free demo</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <button class="more-row js-theme" type="button"><span class="mi"><svg class="ic theme-ic" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="mt"><b>Light or dark</b><small>Switch the look</small></span></button>
+        </div>
 
-<footer class="footer">
-  <div class="wrap foot">
-    <div>
-      <b>ARAI AIML</b>
-      <p>Real AI for IT people, in Telugu. Personal educational project; not affiliated with any employer.</p>
-    </div>
-    <nav aria-label="Links">
-      <a href="https://www.youtube.com/@ARAIAIML" rel="noopener noreferrer">YouTube</a>
-      <a href="https://github.com/araiaimlllm-rgb/ai-for-it-lab" rel="noopener noreferrer">Source code</a>
-      <a href="https://github.com/araiaimlllm-rgb/ai-for-it-demos" rel="noopener noreferrer">Demo projects</a>
-      <a href="https://github.com/araiaimlllm-rgb/gemini-notes-mcp" rel="noopener noreferrer">MCP server</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
+        <details class="fold install-card" open>
+          <summary><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="mt"><b>Put it on your phone</b><small>Free. No app store.</small></span></summary>
+          <div class="fold-body">
+            <button class="btn primary" id="installBtn" type="button" hidden>Install app</button>
+            <ul class="tips">
+              <li><b>Android app:</b> <a href="https://github.com/araiaimlllm-rgb/ai-for-it-lab/releases/latest/download/ARAI-Lab.apk" rel="noopener noreferrer">download ARAI-Lab.apk</a>, open it, and allow "install unknown apps" for your browser when Android asks.</li>
+              <li><b>iPhone / iPad:</b> open this page in Safari, tap Share, then "Add to Home Screen".</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="fold" id="own-key">
+          <summary><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><span class="mt"><b>Get your own free key</b><small>For more runs than the demo allows</small></span></summary>
+          <div class="fold-body">
+            <ol class="steps">
+              <li>Open <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with your <b>personal</b> Google account.</li>
+              <li>Choose <b>Create API key</b> and copy it.</li>
+              <li>Come back here, open <b>Account</b>, choose <b>Use my own key</b>, paste it and press <b>Save and test</b>.</li>
+              <li>Never share the key, put it in a screenshot or a video, or save it in a file in a code repository.</li>
+              <li>If it ever leaks, delete it in AI Studio and create a new one.</li>
+            </ol>
+            <p class="note">Check Google's terms for the free tier: Google may use free-tier prompts to improve its products and people may review them, so use made-up text only.</p>
+            <button class="btn" id="moreOwnKey" type="button">Use my own key</button>
+          </div>
+        </details>
+
+        <details class="fold" id="safety">
+          <summary><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="mt"><b>Practice safely</b><small>What never to paste, and how your text is handled</small></span></summary>
+          <div class="fold-body">
+            <h4>Never paste</h4>
+            <ul class="tips bad">
+              <li>Code, data, tickets or screens from your job</li>
+              <li>Customer or personal information</li>
+              <li>Passwords, keys and tokens</li>
+              <li>Anything you are not allowed to share</li>
+            </ul>
+            <p class="note">Use made-up examples. Check your own company's AI policy first; this site cannot tell you what it allows.</p>
+            <h4>How this site handles your text</h4>
+            <ul class="tips good">
+              <li>Free demo: your text goes to a small service we run, which adds our key and passes it to Google. It does not store or log your prompts.</li>
+              <li>Google's free tier may use prompts to improve its products, and people may review them. Use made-up text only.</li>
+              <li>Requests are sent with <code>store: false</code>, so Google's API does not keep the interaction for later retrieval.</li>
+              <li>A scanner blocks prompts that look like keys, tokens or private keys, in your browser and again on the service.</li>
+              <li>Your own key (optional) stays on this device and goes only to Google.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="more-list">
+          <a class="more-row" href="https://www.youtube.com/@ARAIAIML" target="_blank" rel="noopener noreferrer"><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span class="mt"><b>ARAI AIML on YouTube</b><small>Real AI for IT people, in Telugu</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <a class="more-row" href="privacy.html"><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="mt"><b>Privacy notes</b><small>What we keep and what we don't</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <a class="more-row" href="https://github.com/araiaimlllm-rgb/ai-for-it-lab" target="_blank" rel="noopener noreferrer"><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><span class="mt"><b>Source code and demos</b><small>Open source on GitHub</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        </div>
+        <p class="fineprint">ARAI AIML. A personal educational project; not affiliated with any employer.</p>
+      </section>
+
+    </main>
   </div>
-  <div class="wrap install">
-    <b>Put it on your phone</b>
-    <p>Free, no app store. <button class="btn" id="installBtn" type="button" hidden>Install app</button></p>
-    <ul>
-      <li><b>Android app (APK):</b> <a href="https://github.com/araiaimlllm-rgb/ai-for-it-lab/releases/latest/download/ARAI-Lab.apk" rel="noopener noreferrer">download ARAI-Lab.apk</a>, open it, and allow "install unknown apps" for your browser when Android asks. It is the same Lab, in its own app.</li>
-      <li><b>iPhone / iPad:</b> open this page in Safari, tap Share, then "Add to Home Screen".</li>
-      <li><b>Android:</b> open it in Chrome, tap the menu (three dots), then "Install app" or "Add to Home screen".</li>
-    </ul>
-  </div>
-</footer>
+
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab" href="#/home" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+    <a class="tab" href="#/labs" data-nav="labs"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg><span>Labs</span></a>
+    <a class="tab" href="#/plan" data-nav="plan"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span>Plan</span></a>
+    <a class="tab" href="#/videos" data-nav="videos"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Videos</span></a>
+    <a class="tab" href="#/more" data-nav="more"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></a>
+  </nav>
+</div>
 
 <dialog id="signinDialog" aria-labelledby="signinTitle">
   <div class="key-form">

@@ -100,3 +100,14 @@ export const PARTS = [
 
 export const PLAYLISTS_URL = "https://www.youtube.com/@ARAIAIML/playlists";
 export const LAB_PARTS = { prompt: "Part 2", rules: "Part 4", memory: "Part 5", check: "Part 9" };
+
+export const LABS = [
+  { id: "prompt", title: "Prompt Lab", part: "Part 2", color: "cyan", minutes: 5,
+    blurb: "Write context, task and format. Compare with a vague prompt." },
+  { id: "rules", title: "Instruction Lab", part: "Part 4", color: "violet", minutes: 6,
+    blurb: "Write rules once. See the same question answered with and without them." },
+  { id: "memory", title: "Memory Lab", part: "Part 5", color: "amber", minutes: 6,
+    blurb: "Shrink the window and watch what the AI forgets. Save notes." },
+  { id: "check", title: "Check Lab", part: "Part 9", color: "green", minutes: 4,
+    blurb: "Paste an AI answer and list what to verify before you trust it." },
+];

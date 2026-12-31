@@ -1,6 +1,6 @@
 // Caches only this site's own static files. Prompts, sign-in and AI calls
 // go to other origins and are never touched by this worker.
-const CACHE = "arai-lab-v1";
+const CACHE = "arai-lab-v2";
 const SHELL = [
   "./", "index.html", "privacy.html", "manifest.webmanifest",
   "assets/css/styles.css",
