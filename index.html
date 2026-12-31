@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>AI for IT Lab | Learn AI by doing, in Telugu and English</title>
+<meta name="description" content="Free hands-on AI labs for IT people: write better prompts, test instruction files, see why AI forgets, and check AI answers. Your key stays in your browser. By ARAI AIML.">
+<meta property="og:title" content="AI for IT Lab">
+<meta property="og:description" content="Hands-on AI labs for IT people, in Telugu and English. Free. Your key stays in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="AI for IT Lab, home">
+      <img src="assets/img/logo.svg" width="32" height="32" alt="">
+      <span>AI for IT <b>Lab</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#labs">Labs</a>
+      <a href="#plan">4-week plan</a>
+      <a href="#series">Videos</a>
+      <a href="#safety">Safety</a>
+    </nav>
+    <div class="actions">
+      <button class="chip" id="keyBtn" type="button" aria-haspopup="dialog">
+        <span class="dot" id="keyDot"></span><span id="keyLabel">Connect Gemini key</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A6 6 0 0 1 12.4 3.1 9 9 0 0 0 12 3z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Free, hands-on, for everyone who works in IT</p>
+      <h1>Learn AI by <span class="grad">doing it</span>, not by watching it.</h1>
+      <p class="lead">Four labs that run real AI on your own free Gemini key. Write better prompts, test an instruction file, see why AI forgets, and check an answer before you trust it.</p>
+      <p class="lead te" lang="te">IT లో ఉన్నవాళ్ళకి AI, నిజంగా try చేసి నేర్చుకోండి. చదవడం కాదు, చేయడం.</p>
+      <div class="cta">
+        <a class="btn primary" href="#labs">Open the labs</a>
+        <a class="btn ghost" href="#plan">Start the 4-week plan</a>
+      </div>
+      <ul class="trust" aria-label="Why you can trust this site">
+        <li>Your key never leaves your browser</li>
+        <li>Made-up data only</li>
+        <li>No sign-up, no tracking</li>
+      </ul>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span>prompt-lab</span></div>
+        <div class="win-body">
+          <p class="tag bad">Vague</p>
+          <p class="bubble">Fix my code</p>
+          <p class="tag good">Context + task + format</p>
+          <p class="bubble good">Python toy shop. apply_discount(50, 20) gives -50, expected 40. Find the bug. 3 lines, show the fix.</p>
+          <p class="answer"><b>Gemini</b> The code divides the percent by 10, not 100. Fixed line: <code>return price - price * percent / 100</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="labs">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The labs</p>
+      <h2>Try it, change one thing, compare</h2>
+      <p class="sub">Each lab matches a video in the series. Without a key you can still use the checklists and the sample answers. Connect a key to run real Gemini side by side.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Labs">
+      <button role="tab" id="tab-prompt" aria-controls="lab-prompt" aria-selected="true">Prompt Lab</button>
+      <button role="tab" id="tab-rules" aria-controls="lab-rules" aria-selected="false" tabindex="-1">Instruction Lab</button>
+      <button role="tab" id="tab-memory" aria-controls="lab-memory" aria-selected="false" tabindex="-1">Memory Lab</button>
+      <button role="tab" id="tab-check" aria-controls="lab-check" aria-selected="false" tabindex="-1">Check Lab</button>
+    </div>
+
+    <!-- PROMPT LAB -->
+    <div class="panel" role="tabpanel" id="lab-prompt" aria-labelledby="tab-prompt">
+      <div class="lab-intro">
+        <h3>Prompt Lab <span class="part">Part 2</span></h3>
+        <p>Good prompts have three parts: <b>context</b> (what it is), <b>task</b> (what you want) and <b>format</b> (how the answer should look). Pick a role, edit the parts, and compare with a vague prompt.</p>
+      </div>
+      <div class="roles" role="group" aria-label="Role examples" id="roleGroup"></div>
+      <div class="split">
+        <div class="stack">
+          <label class="field"><span>Context <em id="cCount">0</em></span>
+            <textarea id="pContext" rows="3" maxlength="2000" placeholder="What is it, and where does it live?"></textarea></label>
+          <label class="field"><span>Task <em id="tCount">0</em></span>
+            <textarea id="pTask" rows="2" maxlength="1000" placeholder="What do you want done?"></textarea></label>
+          <label class="field"><span>Format <em id="fCount">0</em></span>
+            <textarea id="pFormat" rows="2" maxlength="1000" placeholder="How should the answer look?"></textarea></label>
+          <label class="field"><span>Vague version (for comparing)</span>
+            <input id="pVague" type="text" maxlength="200"></label>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h4>Your prompt</h4><button class="mini" id="pCopy" type="button">Copy</button></div>
+            <pre class="prompt-preview" id="pPreview"></pre>
+          </div>
+          <div class="card">
+            <div class="card-head"><h4>Checklist</h4><span class="score" id="pScore">0/4</span></div>
+            <ul class="checks" id="pChecks"></ul>
+            <p class="note">A checklist of habits, not an AI grade.</p>
+          </div>
+          <div class="alert" id="pWarn" role="alert" hidden></div>
+        </div>
+      </div>
+      <div class="run-row">
+        <button class="btn primary" id="pRun" type="button">Run my prompt</button>
+        <button class="btn" id="pCompare" type="button">Compare with the vague one</button>
+        <button class="btn ghost" id="pSample" type="button">Show the sample from the video</button>
+        <span class="muted" id="pStatus" role="status"></span>
+      </div>
+      <div class="outputs" id="pOutputs" hidden>
+        <article class="out"><header><h4 id="pOutATitle">Your prompt</h4><span class="meta" id="pOutAMeta"></span></header><div class="answer-box" id="pOutA"></div></article>
+        <article class="out" id="pOutBWrap" hidden><header><h4>Vague prompt</h4><span class="meta" id="pOutBMeta"></span></header><div class="answer-box" id="pOutB"></div></article>
+      </div>
+      <div class="followups" id="pFollow" hidden>
+        <span class="muted">Ask a follow-up:</span>
+        <button class="mini" type="button" data-q="Why is this happening?">Why is this happening?</button>
+        <button class="mini" type="button" data-q="Explain it simply.">Explain it simply</button>
+        <button class="mini" type="button" data-q="Show a smaller example.">Show a smaller example</button>
+        <button class="mini" type="button" data-q="Could anything else cause this? Give me 2 ideas.">Other causes?</button>
+      </div>
+    </div>
+
+    <!-- INSTRUCTION LAB -->
+    <div class="panel" role="tabpanel" id="lab-rules" aria-labelledby="tab-rules" hidden>
+      <div class="lab-intro">
+        <h3>Instruction Lab <span class="part">Part 4</span></h3>
+        <p>Write your rules once, then see the same question answered with and without them. Download the result as <code>copilot-instructions.md</code> or <code>AGENTS.md</code>.</p>
+      </div>
+      <div class="split">
+        <div class="stack">
+          <label class="field"><span>Your rules <em id="rCount">0</em></span>
+            <textarea id="rRules" rows="9" maxlength="3000"></textarea></label>
+          <div class="alert soft" id="rWarn" hidden></div>
+          <div class="alert" id="rSecret" role="alert" hidden></div>
+          <label class="field"><span>Task to ask</span>
+            <textarea id="rTask" rows="2" maxlength="1000"></textarea></label>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h4>Short rules work best</h4></div>
+            <ul class="tips">
+              <li>5 to 7 short rules is plenty.</li>
+              <li>Say the rule directly: "Return JSON", not "remember to return JSON".</li>
+              <li>If a rule is ignored, shorten it, remove clashing rules, try a new chat.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h4>Take it with you</h4></div>
+            <div class="btn-row">
+              <button class="btn" id="rDownCopilot" type="button">Download copilot-instructions.md</button>
+              <button class="btn ghost" id="rDownAgents" type="button">Download AGENTS.md</button>
+            </div>
+            <p class="note">GitHub reads <code>copilot-instructions.md</code> from the <code>.github</code> folder at the root of a repository.</p>
+          </div>
+        </div>
+      </div>
+      <div class="run-row">
+        <button class="btn primary" id="rRun" type="button">Run with and without my rules</button>
+        <span class="muted" id="rStatus" role="status"></span>
+      </div>
+      <div class="outputs" id="rOutputs" hidden>
+        <article class="out"><header><h4>Without the rules</h4><span class="meta" id="rOutBMeta"></span></header><div class="answer-box" id="rOutB"></div></article>
+        <article class="out"><header><h4>With the rules</h4><span class="meta" id="rOutAMeta"></span></header><div class="answer-box" id="rOutA"></div></article>
+      </div>
+    </div>
+
+    <!-- MEMORY LAB -->
+    <div class="panel" role="tabpanel" id="lab-memory" aria-labelledby="tab-memory" hidden>
+      <div class="lab-intro">
+        <h3>Memory Lab <span class="part">Part 5</span></h3>
+        <p>AI only sees a limited amount of text at once. See what falls out of the window, then keep the important parts in notes you control. Notes stay in this browser.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h4>1. Why AI forgets</h4><span class="muted">A rough estimate: about 4 characters per token</span></div>
+        <label class="field"><span>Window size: <b id="wLimitLabel"></b> tokens</span>
+          <input id="wLimit" type="range" min="50" max="800" step="10" value="250"></label>
+        <div class="window" id="wBlocks" aria-label="Messages in the window"></div>
+        <p class="note" id="wNote"></p>
+        <label class="field"><span>Chat to summarize</span>
+          <textarea id="wChat" rows="6" maxlength="6000"></textarea></label>
+        <div class="btn-row"><button class="btn" id="wSummarize" type="button">Summarize it in 5 lines (Gemini)</button><span class="muted" id="wStatus" role="status"></span></div>
+        <div class="answer-box" id="wOut" hidden></div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <div class="card-head"><h4>2. A notes file you control</h4></div>
+          <label class="field"><span>Title</span><input id="nTitle" type="text" maxlength="120"></label>
+          <label class="field"><span>Note <em id="nCount">0</em></span><textarea id="nText" rows="3" maxlength="1000"></textarea></label>
+          <div class="btn-row"><button class="btn primary" id="nAdd" type="button">Save note</button>
+            <button class="btn ghost" id="nExport" type="button">Download notes</button></div>
+          <div class="alert soft" id="nWarn" hidden></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h4>3. Search, then ask with your notes</h4></div>
+          <label class="field"><span>Search your notes</span><input id="nSearch" type="search" maxlength="120" placeholder="e.g. prompt"></label>
+          <ul class="notes" id="nList"></ul>
+          <label class="field"><span>Ask a question using the best 3 notes</span><input id="nQuestion" type="text" maxlength="300"></label>
+          <div class="btn-row"><button class="btn" id="nAsk" type="button">Ask Gemini with my notes</button><span class="muted" id="nStatus" role="status"></span></div>
+          <div class="answer-box" id="nOut" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECK LAB -->
+    <div class="panel" role="tabpanel" id="lab-check" aria-labelledby="tab-check" hidden>
+      <div class="lab-intro">
+        <h3>Check Lab <span class="part">Part 9</span></h3>
+        <p>AI can be wrong and sound sure. Paste an AI answer (made-up or public text), list what to verify, and tick the habits before you trust it.</p>
+      </div>
+      <div class="split">
+        <div class="stack">
+          <label class="field"><span>AI answer to check <em id="kCount">0</em></span>
+            <textarea id="kInput" rows="9" maxlength="4000"></textarea></label>
+          <div class="btn-row"><button class="btn primary" id="kRun" type="button">List the claims to verify (Gemini)</button>
+            <button class="btn ghost" id="kExample" type="button">Use an example</button>
+            <span class="muted" id="kStatus" role="status"></span></div>
+          <div class="alert soft" id="kWarn" hidden></div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h4>Before you trust it</h4><span class="score" id="kScore">0/5</span></div>
+            <ul class="checks tick" id="kList"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="answer-box" id="kOut" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="plan">
+  <div class="wrap">
+    <div class="head row">
+      <div>
+        <p class="eyebrow">Your plan</p>
+        <h2>Four weeks, one skill a week</h2>
+        <p class="sub">Twenty minutes a day. Your progress is saved in this browser only.</p>
+      </div>
+      <div class="ring" aria-label="Plan progress"><svg viewBox="0 0 80 80" width="88" height="88" aria-hidden="true"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" id="planRing" cx="40" cy="40" r="34"/></svg><b id="planPct">0%</b></div>
+    </div>
+    <div class="weeks" id="weeks"></div>
+  </div>
+</section>
+
+<section class="section" id="series">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The series</p>
+      <h2>AI for IT, in Telugu</h2>
+      <p class="sub">Watch first, then try the lab. Parts without a link are not published yet.</p>
+    </div>
+    <div class="grid" id="parts"></div>
+  </div>
+</section>
+
+<section class="section alt" id="safety">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Safety and privacy</p>
+      <h2>Practice safely</h2>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Never paste</h3>
+        <ul class="tips bad">
+          <li>Code, data, tickets or screens from your job</li>
+          <li>Customer or personal information</li>
+          <li>Passwords, keys and tokens</li>
+          <li>Anything you are not allowed to share</li>
+        </ul>
+        <p class="note">Use made-up examples. Check your own company's AI policy first; this site cannot tell you what it allows.</p>
+      </div>
+      <div class="card">
+        <h3>How this site handles your key</h3>
+        <ul class="tips good">
+          <li>The key is stored only in this browser, for this tab by default.</li>
+          <li>Requests go straight from your browser to Google. There is no server of ours in between.</li>
+          <li>Requests are sent with <code>store: false</code>, so Google's API does not keep the interaction for later retrieval.</li>
+          <li>A scanner blocks prompts that look like keys, tokens or private keys before they are sent.</li>
+          <li>Check Google's terms for the free tier before sending anything beyond made-up text.</li>
+        </ul>
+        <p class="note">Delete your key from AI Studio if you ever think it leaked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <div>
+      <b>ARAI AIML</b>
+      <p>Real AI for IT people, in Telugu. Personal educational project; not affiliated with any employer.</p>
+    </div>
+    <nav aria-label="Links">
+      <a href="https://www.youtube.com/@ARAIAIML" rel="noopener noreferrer">YouTube</a>
+      <a href="https://github.com/araiaimlllm-rgb/ai-for-it-lab" rel="noopener noreferrer">Source code</a>
+      <a href="https://github.com/araiaimlllm-rgb/ai-for-it-demos" rel="noopener noreferrer">Demo projects</a>
+      <a href="https://github.com/araiaimlllm-rgb/gemini-notes-mcp" rel="noopener noreferrer">MCP server</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="keyDialog" aria-labelledby="keyTitle">
+  <form method="dialog" class="key-form" id="keyForm">
+    <h3 id="keyTitle">Connect your Gemini key</h3>
+    <p>Create a free key in <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a> with your personal account, and paste it here. It is used only to call Google from this browser.</p>
+    <label class="field"><span>API key</span>
+      <input id="keyInput" type="password" autocomplete="off" spellcheck="false" maxlength="100"></label>
+    <label class="field"><span>Model</span>
+      <input id="modelInput" type="text" autocomplete="off" spellcheck="false" maxlength="60"></label>
+    <label class="check"><input id="rememberKey" type="checkbox"> Remember on this device (stored unencrypted in this browser; do not tick on a shared computer)</label>
+    <p class="status" id="keyStatus" role="status"></p>
+    <div class="btn-row">
+      <button class="btn primary" id="keySave" type="button">Save and test</button>
+      <button class="btn" id="keyRemove" type="button">Remove key</button>
+      <button class="btn ghost" id="keyClose" type="button">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
