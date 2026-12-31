@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Privacy | AI for IT Lab</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap bar"><a class="brand" href="./"><img src="assets/img/logo.svg" width="32" height="32" alt=""><span>AI for IT <b>Lab</b></span></a></div></header>
+<main class="prose">
+  <p class="eyebrow">Privacy notes</p>
+  <h1>What happens to your data</h1>
+  <p>AI for IT Lab is a free learning site by ARAI AIML, a personal educational project. It is not affiliated with any employer. Last updated 31 December 2026.</p>
+
+  <h2>Signing in</h2>
+  <ul>
+    <li>You sign in with Google. We receive a signed statement from Google with your account's stable id, your verified email status and your first name. We check it, then give your browser a short session that lasts 12 hours.</li>
+    <li>We use only the account id and first name: the id (kept only as a short one-way code for up to 2 days) to count your daily runs, and the name to say hello. We do not store or return your email, and we do not ask for any YouTube or other Google data.</li>
+    <li>Sign out any time. Clearing this site's browser storage also removes the session.</li>
+  </ul>
+
+  <h2>Your prompts</h2>
+  <ul>
+    <li>When you press a button, your text goes to a small service we run (a Cloudflare Worker), which adds our key and sends it to Google's Gemini API. The service does not store or log your prompts or the answers.</li>
+    <li>Google's free tier may use submitted prompts and answers to improve its products, and people may review them (<a href="https://ai.google.dev/gemini-api/terms" rel="noopener noreferrer">Gemini API terms</a>). That is why we ask you to use made-up text only, never personal, customer or work information.</li>
+    <li>We send requests with <code>store: false</code>, so Google's API does not keep the interaction for later retrieval.</li>
+    <li>Prompts that look like keys, tokens, private keys, card numbers or social security numbers are blocked before they are sent.</li>
+  </ul>
+
+  <h2>What stays in your browser</h2>
+  <ul>
+    <li>Your plan progress, notes, theme and optional own Gemini key (only if you add it). They never leave your browser except the own key going to Google when you use it.</li>
+    <li>No cookies, no analytics, no advertising.</li>
+  </ul>
+
+  <h2>Questions or deletion</h2>
+  <p>Open an issue at github.com/araiaimlllm-rgb/ai-for-it-lab. Because we keep no account data, there is nothing to delete beyond clearing your browser storage.</p>
+  <p><a href="./">Back to the Lab</a></p>
+</main>
+</body>
+</html>

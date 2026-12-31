@@ -1,6 +1,7 @@
 import { ask, DEFAULT_MODEL, GeminiError } from "./gemini.js";
 import { askDemo, demoCapacity } from "./demo.js";
 import { DEMO_URL } from "./config.js";
+import { clearSession, exchangeCredential, getSession, saveSession, showGoogleButton, signInEnabled } from "./auth.js";
 import { createStore } from "./store.js";
 import { WEEKS, PARTS } from "./data.js";
 import { initPrompt } from "./labs/prompt.js";
@@ -44,8 +45,9 @@ function setKeyStatus(text, kind) {
 
 function refreshKeyChip() {
   const own = !!store.getKey();
-  $("keyDot").classList.toggle("on", own || !!DEMO_URL);
-  $("keyLabel").textContent = own ? "Using your key" : DEMO_URL ? "Free demo" : "Connect Gemini key";
+  const session = signInEnabled() ? getSession() : null;
+  $("keyLabel").textContent = own ? "Using your key" : session ? "Hi, " + (session.name || "there") : signInEnabled() ? "Sign in" : DEMO_URL ? "Free demo" : "Connect Gemini key";
+  $("keyDot").classList.toggle("on", own || !!session || (!signInEnabled() && !!DEMO_URL));
   updateDemoBar();
 }
 
@@ -56,7 +58,11 @@ function updateDemoBar() {
   if (bar.hidden) return;
   const left = capacity ? Math.max(0, capacity.limit - capacity.used) : null;
   bar.classList.toggle("full", left === 0);
-  $("demoText").textContent = left === 0
+  const signedOut = signInEnabled() && !getSession();
+  $("demoOwnKey").textContent = signedOut ? "Sign in" : "Use my own key";
+  $("demoText").textContent = signedOut
+    ? "Sign in with Google (free) to run the labs. We do not keep your email or your prompts. Google's free tier may review prompts, so use made-up text only."
+    : left === 0
     ? "Today's free demo capacity is used up. Try again tomorrow, or use your own free key."
     : "Free demo: shared capacity" + (left != null ? `, about ${left} runs left today` : "") +
       ". Google's free tier may review prompts, so use made-up text only.";
@@ -69,11 +75,14 @@ async function run(options, statusEl) {
   try {
     if (own) return await ask({ key: own, model: store.getModel(DEFAULT_MODEL), input: options.input, system: options.system });
     if (!DEMO_URL) { toast("Connect your Gemini key first."); openKeyDialog(); return null; }
-    const result = await askDemo(options);
+    const session = signInEnabled() ? getSession() : null;
+    if (signInEnabled() && !session) { openSignIn(); return null; }
+    const result = await askDemo({ ...options, token: session?.token });
     if (result.remaining != null && capacity) { capacity.used = capacity.limit - result.remaining; updateDemoBar(); }
     return result;
   } catch (error) {
     const message = error instanceof GeminiError ? error.message : "Something went wrong. Try again.";
+    if (error.kind === "login") { clearSession(); refreshKeyChip(); openSignIn(); }
     if (error.kind === "daily-limit") { capacity = capacity ? { ...capacity, used: capacity.limit } : { used: 1, limit: 1 }; updateDemoBar(); }
     if (statusEl) statusEl.textContent = message;
     return { error: message };
@@ -84,8 +93,32 @@ const runFor = (lab) => (options, statusEl) => run({ ...options, lab }, statusEl
 const ctx = { store, toast, download, openKeyDialog, $ };
 
 // ---------- key dialog ----------
-$("keyBtn").addEventListener("click", openKeyDialog);
-$("demoOwnKey").addEventListener("click", openKeyDialog);
+$("keyBtn").addEventListener("click", () => (signInEnabled() && !store.getKey() ? openSignIn() : openKeyDialog()));
+$("demoOwnKey").addEventListener("click", () => (signInEnabled() && !getSession() ? openSignIn() : openKeyDialog()));
+
+// ---------- sign in ----------
+const signinDialog = $("signinDialog");
+function openSignIn() {
+  const session = getSession();
+  $("signinStatus").textContent = ""; $("signOut").hidden = !session;
+  $("signinText").textContent = session
+    ? `You are signed in as ${session.name || "a Google user"}. Your runs are counted for you alone.`
+    : "Sign in with Google to run the labs. It is free. It gives you your own daily limit, so the shared demo lasts for everyone.";
+  $("gsiButton").hidden = !!session;
+  if (!signinDialog.open) signinDialog.showModal();
+  if (!session) {
+    showGoogleButton($("gsiButton"), async (credential) => {
+      $("signinStatus").textContent = "Signing you in…";
+      try {
+        saveSession(await exchangeCredential(credential));
+        refreshKeyChip(); signinDialog.close(); toast("Signed in. Pick a lab and press run.");
+      } catch (error) { $("signinStatus").textContent = error.message; }
+    }).catch(() => { $("signinStatus").textContent = "Google sign-in could not load. Check your connection or ad blocker, or use your own key."; });
+  }
+}
+$("signinClose").addEventListener("click", () => signinDialog.close());
+$("signOut").addEventListener("click", () => { clearSession(); refreshKeyChip(); signinDialog.close(); toast("Signed out"); });
+$("signinOwnKey").addEventListener("click", () => { signinDialog.close(); openKeyDialog(); });
 $("keyClose").addEventListener("click", () => keyDialog.close());
 $("keyRemove").addEventListener("click", () => { store.clearKey(); refreshKeyChip(); setKeyStatus(DEMO_URL ? "Key removed. You are back on the free demo." : "Key removed from this browser.", "ok"); });
 $("keySave").addEventListener("click", async () => {

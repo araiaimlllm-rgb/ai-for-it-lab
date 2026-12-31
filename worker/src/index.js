@@ -2,6 +2,7 @@
 // The Gemini key lives only in this Worker's secret (GEMINI_API_KEY). It is never sent to the browser.
 // The Worker never logs prompts or answers.
 import { detectSensitive } from "../../assets/js/lib.js";
+import { shortHash, signSession, verifyGoogleIdToken, verifySession } from "./auth.js";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const LABS = new Set(["prompt", "rules", "memory", "check"]);
@@ -55,7 +56,7 @@ export async function handle(request, env, fetchImpl = fetch) {
       headers: {
         "Access-Control-Allow-Origin": origin, Vary: "Origin",
         "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization",
         "Access-Control-Max-Age": "86400",
       },
     });
@@ -65,6 +66,7 @@ export async function handle(request, env, fetchImpl = fetch) {
     return json({ ok: true, used: await usedToday(env), limit: dailyLimit }, 200, origin);
   }
 
+  if (url.pathname === "/session" && request.method === "POST") return startSession(request, env, origin, fetchImpl);
   if (url.pathname !== "/ask" || request.method !== "POST") return fail(404, "not-found", "Not found.", origin);
   if (!origin) return fail(403, "forbidden", "This demo only works from the AI for IT Lab site.", null);
   if (!(request.headers.get("Content-Type") || "").includes("application/json")) return fail(415, "bad-request", "Send JSON.", origin);
@@ -85,15 +87,31 @@ export async function handle(request, env, fetchImpl = fetch) {
   const found = detectSensitive(input + "\n" + system).filter((f) => f.level === "block");
   if (found.length) return fail(422, "sensitive", "This looks like it has " + found.map((f) => f.label).join(", ") + ". Remove it and use made-up data.", origin);
 
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  let user = null;
+  if (env.REQUIRE_LOGIN === "true") {
+    const header = request.headers.get("Authorization") || "";
+    user = header.startsWith("Bearer ") ? await verifySession(header.slice(7), env.SESSION_SECRET) : null;
+    if (!user) return fail(401, "login", "Please sign in with Google to run the labs.", origin);
+  }
+
+  const who = user ? "u:" + user.sub : request.headers.get("CF-Connecting-IP") || "unknown";
   if (env.LIMITER) {
-    const { success } = await env.LIMITER.limit({ key: ip });
+    const { success } = await env.LIMITER.limit({ key: who });
     if (!success) return fail(429, "slow-down", "Slow down a little and try again in a minute.", origin);
+  }
+
+  let userKey = null, userUsed = 0;
+  const userLimit = num(env.USER_DAILY_LIMIT, 30);
+  if (user) {
+    userKey = "x:" + today() + ":" + (await shortHash(user.sub));
+    userUsed = Number((await env.DAILY.get(userKey)) || 0);
+    if (userUsed >= userLimit) return fail(429, "user-limit", `You have used today's ${userLimit} free runs. Come back tomorrow, or use your own key.`, origin);
   }
 
   const used = await usedToday(env);
   if (used >= dailyLimit) return fail(429, "daily-limit", "Today's free demo capacity is used up.", origin);
   await env.DAILY.put("d:" + today(), String(used + 1), { expirationTtl: 172800 });
+  if (userKey) await env.DAILY.put(userKey, String(userUsed + 1), { expirationTtl: 172800 });
 
   const payload = {
     model: env.MODEL || "gemini-helium",
@@ -127,7 +145,27 @@ export async function handle(request, env, fetchImpl = fetch) {
     text,
     usage: { input: data?.usage?.total_input_tokens ?? null, output: data?.usage?.total_output_tokens ?? null },
     remaining: Math.max(0, dailyLimit - used - 1),
+    ...(user ? { userRemaining: Math.max(0, userLimit - userUsed - 1) } : {}),
   }, 200, origin);
+}
+
+async function startSession(request, env, origin, fetchImpl) {
+  if (!origin) return fail(403, "forbidden", "This demo only works from the AI for IT Lab site.", null);
+  if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SECRET) return fail(503, "upstream", "Sign-in is not set up yet.", origin);
+  if (env.LIMITER) {
+    const { success } = await env.LIMITER.limit({ key: "s:" + (request.headers.get("CF-Connecting-IP") || "unknown") });
+    if (!success) return fail(429, "slow-down", "Slow down a little and try again in a minute.", origin);
+  }
+  let body;
+  try { body = JSON.parse(await request.text()); } catch { return fail(400, "bad-request", "That request could not be read.", origin); }
+  let account;
+  try {
+    account = await verifyGoogleIdToken(body?.credential, { clientId: env.GOOGLE_CLIENT_ID, fetchImpl });
+  } catch {
+    return fail(401, "login", "Google sign-in could not be checked. Try signing in again.", origin);
+  }
+  const { token, exp } = await signSession(account, env.SESSION_SECRET, { hours: num(env.SESSION_HOURS, 12) });
+  return json({ token, name: account.name, exp }, 200, origin);
 }
 
 export default { fetch: (request, env) => handle(request, env) };

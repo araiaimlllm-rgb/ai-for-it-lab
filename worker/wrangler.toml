@@ -9,6 +9,10 @@ MODEL = "gemini-helium"
 DAILY_LIMIT = "300"
 MAX_INPUT = "3000"
 MAX_OUTPUT_TOKENS = "700"
+USER_DAILY_LIMIT = "30"
+SESSION_HOURS = "12"
+REQUIRE_LOGIN = "false"
+GOOGLE_CLIENT_ID = ""
 
 # Per visitor: at most 6 requests a minute (approximate, per Cloudflare location).
 [[ratelimits]]
@@ -24,4 +28,7 @@ namespace_id = "1001"
 binding = "DAILY"
 id = "c2c9770b78cd44b18798ce66e6fd3b46"
 
-# The key is NOT in this file. Set it with: npx wrangler secret put GEMINI_API_KEY
+# Secrets are NOT in this file. Set them with:
+#   npx wrangler secret put GEMINI_API_KEY
+#   openssl rand -base64 32 | npx wrangler secret put SESSION_SECRET
+# Turn on sign-in by setting GOOGLE_CLIENT_ID and REQUIRE_LOGIN = "true", then npx wrangler deploy.

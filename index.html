@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ai-for-it-proxy.araiaiml.workers.dev https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data:; frame-src https://accounts.google.com/gsi/; connect-src https://ai-for-it-proxy.araiaiml.workers.dev https://generativelanguage.googleapis.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <title>AI for IT Lab | Learn AI by doing, in Telugu and English</title>
@@ -342,9 +342,25 @@
       <a href="https://github.com/araiaimlllm-rgb/ai-for-it-lab" rel="noopener noreferrer">Source code</a>
       <a href="https://github.com/araiaimlllm-rgb/ai-for-it-demos" rel="noopener noreferrer">Demo projects</a>
       <a href="https://github.com/araiaimlllm-rgb/gemini-notes-mcp" rel="noopener noreferrer">MCP server</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
   </div>
 </footer>
+
+<dialog id="signinDialog" aria-labelledby="signinTitle">
+  <div class="key-form">
+    <h3 id="signinTitle">Sign in to run the labs</h3>
+    <p id="signinText">Sign in with Google to run the labs. It is free. It gives you your own daily limit, so the shared demo lasts for everyone.</p>
+    <div class="gsi" id="gsiButton" aria-live="polite"></div>
+    <p class="note">We use only your Google account id and first name, to count your runs. We do not keep your email or your prompts, and we ask for no YouTube access. Read the <a href="privacy.html">privacy notes</a>.</p>
+    <p class="status" id="signinStatus" role="status"></p>
+    <div class="btn-row">
+      <button class="btn" id="signinOwnKey" type="button">Use my own key instead</button>
+      <button class="btn" id="signOut" type="button" hidden>Sign out</button>
+      <button class="btn ghost" id="signinClose" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="keyDialog" aria-labelledby="keyTitle">
   <form method="dialog" class="key-form" id="keyForm">

@@ -5,11 +5,11 @@ import { DEMO_URL } from "./config.js";
 export const DEMO_MAX_INPUT = 3000;
 
 const KINDS = {
-  sensitive: "sensitive", "daily-limit": "daily-limit", "slow-down": "rate", "too-long": "too-long",
+  sensitive: "sensitive", login: "login", "user-limit": "user-limit", "daily-limit": "daily-limit", "slow-down": "rate", "too-long": "too-long",
   "bad-request": "bad-request", upstream: "server", forbidden: "server",
 };
 
-export async function askDemo({ lab, input, system, fetchImpl = globalThis.fetch, timeoutMs = 35000 }) {
+export async function askDemo({ lab, input, system, token, fetchImpl = globalThis.fetch, timeoutMs = 35000 }) {
   if (!input || !input.trim()) throw new GeminiError("empty", "Write something first.");
   if (input.length > DEMO_MAX_INPUT) throw new GeminiError("too-long", `In demo mode, keep it under ${DEMO_MAX_INPUT} characters.`);
 
@@ -20,7 +20,7 @@ export async function askDemo({ lab, input, system, fetchImpl = globalThis.fetch
   try {
     response = await fetchImpl(DEMO_URL + "/ask", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
       body: JSON.stringify({ lab, input, ...(system ? { system } : {}) }),
       signal: controller.signal,
       credentials: "omit",
@@ -42,6 +42,7 @@ export async function askDemo({ lab, input, system, fetchImpl = globalThis.fetch
     ms: Math.round(performance.now() - started),
     usage: { input: data.usage?.input ?? null, output: data.usage?.output ?? null },
     remaining: data.remaining ?? null,
+    userRemaining: data.userRemaining ?? null,
   };
 }
 
