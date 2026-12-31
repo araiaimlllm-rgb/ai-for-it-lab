@@ -87,3 +87,11 @@ test("Google errors are not forwarded", async () => {
   const timeout = await handle(req({ lab: "prompt", input: "x" }), makeEnv(), async () => { throw new Error("t"); });
   assert.equal(timeout.status, 504);
 });
+
+test("without the server key the demo says it is not switched on and uses no capacity", async () => {
+  const env = makeEnv({ GEMINI_API_KEY: undefined });
+  const res = await handle(req({ lab: "prompt", input: "x" }), env, async () => { throw new Error("must not call Google"); });
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, "not-ready");
+  assert.equal(await env.DAILY.get("d:" + new Date().toISOString().slice(0, 10)), null);
+});

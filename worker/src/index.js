@@ -108,6 +108,8 @@ export async function handle(request, env, fetchImpl = fetch) {
     if (userUsed >= userLimit) return fail(429, "user-limit", `You have used today's ${userLimit} free runs. Come back tomorrow, or use your own key.`, origin);
   }
 
+  if (!env.GEMINI_API_KEY) return fail(503, "not-ready", "The free demo is not switched on yet. Please check back soon, or use your own key.", origin);
+
   const used = await usedToday(env);
   if (used >= dailyLimit) return fail(429, "daily-limit", "Today's free demo capacity is used up.", origin);
   await env.DAILY.put("d:" + today(), String(used + 1), { expirationTtl: 172800 });

@@ -6,7 +6,7 @@ export const DEMO_MAX_INPUT = 3000;
 
 const KINDS = {
   sensitive: "sensitive", login: "login", "user-limit": "user-limit", "daily-limit": "daily-limit", "slow-down": "rate", "too-long": "too-long",
-  "bad-request": "bad-request", upstream: "server", forbidden: "server",
+  "bad-request": "bad-request", upstream: "server", forbidden: "server", "not-ready": "server",
 };
 
 export async function askDemo({ lab, input, system, token, fetchImpl = globalThis.fetch, timeoutMs = 35000 }) {

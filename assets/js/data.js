@@ -97,3 +97,6 @@ export const PARTS = [
   { n: "Part 9", title: "Check AI output before you trust it", lab: "check" },
   { n: "Part 10", title: "What never to paste into AI, and who to ask" },
 ];
+
+export const PLAYLISTS_URL = "https://www.youtube.com/@ARAIAIML/playlists";
+export const LAB_PARTS = { prompt: "Part 2", rules: "Part 4", memory: "Part 5", check: "Part 9" };

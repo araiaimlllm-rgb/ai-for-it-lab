@@ -3,7 +3,7 @@ import { askDemo, demoCapacity } from "./demo.js";
 import { DEMO_URL } from "./config.js";
 import { clearSession, exchangeCredential, getSession, saveSession, showGoogleButton, signInEnabled } from "./auth.js";
 import { createStore } from "./store.js";
-import { WEEKS, PARTS } from "./data.js";
+import { LAB_PARTS, PARTS, PLAYLISTS_URL, WEEKS } from "./data.js";
 import { initPrompt } from "./labs/prompt.js";
 import { initRules } from "./labs/rules.js";
 import { initMemory } from "./labs/memory.js";
@@ -172,6 +172,23 @@ document.addEventListener("click", (e) => {
   if (!link) return;
   selectTab(link.dataset.tab);
 });
+
+// ---------- watch the video for each lab ----------
+for (const [lab, partName] of Object.entries(LAB_PARTS)) {
+  const part = PARTS.find((p) => p.n === partName);
+  const holder = $("watch-" + lab);
+  const link = document.createElement("a");
+  link.target = "_blank"; link.rel = "noopener noreferrer";
+  link.href = part?.url || PLAYLISTS_URL;
+  link.className = "btn watch-btn";
+  link.textContent = part?.url ? `Watch ${partName} on YouTube →` : `Watch the series on YouTube →`;
+  holder.append(link);
+  if (!part?.url) {
+    const note = document.createElement("span"); note.className = "muted";
+    note.textContent = `${partName} is not published yet. You can still try the lab now.`;
+    holder.append(note);
+  }
+}
 
 // ---------- 4-week plan ----------
 const CIRC = 213.6;
