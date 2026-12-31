@@ -2,7 +2,7 @@
 // Docs: https://aistudio.google.com/docs/interactions-overview
 
 export const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
-export const DEFAULT_MODEL = "gemini-helium"; // the model name in Google's own quickstart; visitors can change it
+export const DEFAULT_MODEL = "gemini-3.5-flash-lite"; // fast and on the free tier; visitors can change it
 export const MAX_INPUT = 12000;
 
 export class GeminiError extends Error {

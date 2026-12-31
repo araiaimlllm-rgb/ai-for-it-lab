@@ -116,7 +116,7 @@ export async function handle(request, env, fetchImpl = fetch) {
   if (userKey) await env.DAILY.put(userKey, String(userUsed + 1), { expirationTtl: 172800 });
 
   const payload = {
-    model: env.MODEL || "gemini-helium",
+    model: env.MODEL || "gemini-3.5-flash-lite",
     input,
     store: false,
     generation_config: { max_output_tokens: num(env.MAX_OUTPUT_TOKENS, 700) },

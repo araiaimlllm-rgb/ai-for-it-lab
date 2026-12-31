@@ -63,6 +63,6 @@ assets/js/labs/       the four labs
 tests/                node:test unit tests
 ```
 
-The Gemini model name defaults to the one in [Google's quickstart](https://aistudio.google.com/docs/get-started). Visitors can change it in "Connect Gemini key". Check Google's terms for the free tier before sending anything beyond made-up text.
+The model defaults to `gemini-3.5-flash-lite` (fast; the quickstart's `gemini-helium` took about 47 seconds in a test). Visitors with their own key can change it in the key dialog. Check Google's terms for the free tier before sending anything beyond made-up text.
 
 License: MIT.
