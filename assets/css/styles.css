@@ -249,3 +249,4 @@ body.gated .topbar,body.gated main,body.gated .footer{display:none}
 .gate-card p{margin:0;color:var(--muted)}
 .gate-card .note{font-size:.8rem;text-align:left}
 @media (max-width:900px){.gate-grid{grid-template-columns:1fr;gap:30px}.gate{place-items:start center}}
+.brand img{border-radius:50%;box-shadow:0 0 0 1px var(--line2)}
