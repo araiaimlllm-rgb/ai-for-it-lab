@@ -11,8 +11,8 @@ MAX_INPUT = "3000"
 MAX_OUTPUT_TOKENS = "700"
 USER_DAILY_LIMIT = "30"
 SESSION_HOURS = "12"
-REQUIRE_LOGIN = "false"
-GOOGLE_CLIENT_ID = ""
+REQUIRE_LOGIN = "true"
+GOOGLE_CLIENT_ID = "66705169775-0ss3rop5u7tlhvgucjgsu995vh4jprbk.apps.googleusercontent.com"
 
 # Per visitor: at most 6 requests a minute (approximate, per Cloudflare location).
 [[ratelimits]]
